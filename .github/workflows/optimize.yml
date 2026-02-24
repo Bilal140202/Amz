@@ -1,4 +1,4 @@
-name: Amazon AI Optimizer
+name: Amazon AI Autonomous Engine
 
 on:
   schedule:
@@ -15,3 +15,11 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
       - run: python app/main.py
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          SP_API_CLIENT_ID: ${{ secrets.SP_API_CLIENT_ID }}
+          SP_API_CLIENT_SECRET: ${{ secrets.SP_API_CLIENT_SECRET }}
+          SP_API_REFRESH_TOKEN: ${{ secrets.SP_API_REFRESH_TOKEN }}
+          SP_API_ACCESS_KEY: ${{ secrets.SP_API_ACCESS_KEY }}
+          SP_API_SECRET_KEY: ${{ secrets.SP_API_SECRET_KEY }}
+          SP_API_ROLE_ARN: ${{ secrets.SP_API_ROLE_ARN }}
