@@ -1,0 +1,3 @@
+selling-partner-api
+requests
+python-dotenv
