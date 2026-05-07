@@ -1,0 +1,19 @@
+﻿# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.class
+.venv/
+venv/
+env/
+.env
+
+# AI System Instructions (Local Only - DO NOT PUSH)
+.ai_build_plan.md
