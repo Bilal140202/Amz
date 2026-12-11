@@ -1,35 +1,29 @@
-﻿<div align="center">
-  <img src="https://via.placeholder.com/1200x300/ff9900/ffffff?text=Amz+-+Amazon+AI+Automation+Suite" alt="Amz Banner" width="100%" />
-  <br />
-  <h1>📦 Amz</h1>
-  <p><strong>Intelligent Automation for Amazon Sellers via SP-API</strong></p>
+# Amz - an Amazon listing optimiser (scaffold)
 
-  <p>
-    <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge" alt="Status" />
-    <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License" />
-    <img src="https://img.shields.io/badge/Tech-Python%20%7C%20SP--API-black?style=for-the-badge&logo=python" alt="Tech Stack" />
-  </p>
-</div>
+A Python pipeline that rewrites an Amazon product listing with an LLM and checks the result against a few rules. It is a scaffold: the entry point runs on a hardcoded dummy product, and nothing is connected to Amazon's Selling Partner API yet.
 
----
+## What exists
 
-## 🌟 Overview
-**Amz** is a powerful Python-based automation suite designed to integrate seamlessly with the Amazon Selling Partner API (SP-API). It brings intelligent AI-driven modules into standard Amazon seller operations, ranging from automated compliance checks to dynamic keyword engineering and repricing.
+- `app/nim_engine.py` - calls NVIDIA NIM (`meta/llama-3.1-70b-instruct`) with a prompt that asks for an optimised title, bullets, description and backend keywords, with keyword gaps injected. Returns JSON.
+- `app/keyword_engine.py` - keyword gap analysis between a title and target keywords.
+- `app/compliance.py` - a banned-claims check over a short list ("cure", "guarantee", "#1", "best seller").
+- `app/repricing.py` - undercuts the lowest competitor by 1.00, clamped to a per-seller min and max. Not called from `main.py`.
+- `app/image_ai.py` - generates image prompts. Imported but not called.
+- `app/performance.py` - performance helpers.
+- `app/config.py` - marketplace IDs for IN and US, and a `SELLERS` list with placeholder seller IDs and a price band.
+- `.github/workflows/optimize.yml` - runs weekly (Mondays 02:00 UTC) and on demand: installs requirements, then `python app/main.py` with NVIDIA and SP-API secrets from the environment.
 
-## 🚀 Key Modules
-| Module | Description |
-| :--- | :--- |
-| 📊 **repricing.py** | Algorithmic repricing strategies based on market performance. |
-| 🔑 **keyword_engine.py** | Dynamic discovery and optimization of high-converting keywords. |
-| 🖼️ **image_ai.py** | AI-driven image analysis and generation for product listings. |
-| 🛡️ **compliance.py** | Automated health checks against Amazon's TOS and compliance metrics. |
+## Run it
 
-## 🛠️ Architecture
-Built entirely in Python, **Amz** uses \selling-partner-api\ for fast and secure data retrieval, while relying on local and cloud AI engines for heavy computational tasks (like the embedded NIM Engine).
+```bash
+pip install -r requirements.txt
+export NVIDIA_API_KEY=...        # required by nim_engine
+python app/main.py               # prints one optimised dummy title per seller
+```
 
-## 🚀 Getting Started
-Ensure you have Python 3.8+ installed. 
-Clone the repository, install dependencies via \equirements.txt\, and set up your \.env\ file with your Amazon SP-API credentials.
+## What it does not do
 
-## 📜 License
-This project is licensed under the MIT License.
+- No SP-API client, no authentication, no listing updates. The SP-API secrets in the workflow are passed but nothing reads them.
+- `SELLERS` holds placeholder IDs (`YOUR_SELLER_ID`), so even the dummy run is not pointed at a real account.
+- No persistence, no tests, no error handling around the model call.
+- The compliance list is four words long; it is not an Amazon policy checker.
